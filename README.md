@@ -238,8 +238,8 @@ erDiagram
         nvarchar TrangThaiSuatChieu
     }
     GHE_SUATCHIEU {
-        int MaSuatChieu PK_FK
-        int MaGhe PK_FK
+        int MaSuatChieu PK
+        int MaGhe PK
         nvarchar TrangThaiDat
     }
     DAT_VE {
@@ -262,12 +262,51 @@ erDiagram
     }
     THANH_TOAN {
         int MaThanhToan PK
-        int MaDatVe FK_UK
+        int MaDatVe FK
         int MaNhanVien FK
         datetime ThoiGianThanhToan
         decimal SoTien
         nvarchar PhuongThuc
         nvarchar TrangThaiThanhToan
+    }
+    KHACH_HANG {
+        int MaKhachHang PK
+        nvarchar HoTen
+        varchar SoDienThoai
+        varchar Email
+        int DiemTichLuy
+    }
+    NHAN_VIEN {
+        int MaNhanVien PK
+        int MaRap FK
+        nvarchar HoTen
+        varchar SoDienThoai
+        varchar Email
+        nvarchar ChucVu
+    }
+    LOAI_VE {
+        int MaLoaiVe PK
+        nvarchar TenLoaiVe
+        nvarchar MoTaLoaiVe
+    }
+    GIA_VE {
+        int MaGiaVe PK
+        int MaLoaiVe FK
+        decimal GiaVeCoBan
+        date NgayApDung
+        date NgayKetThuc
+    }
+    KHUYEN_MAI {
+        int MaKhuyenMai PK
+        nvarchar TenKhuyenMai
+        decimal PhanTramGiam
+        date NgayBatDau
+        date NgayKetThuc
+    }
+    ROLE {
+        int MaRole PK
+        nvarchar TenRole
+        nvarchar MoTaRole
     }
     TAI_KHOAN {
         int MaTaiKhoan PK
@@ -337,58 +376,57 @@ Hệ thống đóng gói các nghiệp vụ tính toán và tổng hợp phức 
 ### 5.3. Sơ đồ Pipeline quy trình đặt vé `SP_T01_DatVe`
 
 ```mermaid
-%%{init: {'theme': 'dark', 'themeVariables': { 'darkMode': true, 'background': '#0f172a'}}}%%
 sequenceDiagram
     autonumber
-    actor User as 🌐 Khách Hàng / Nhân Viên POS
-    participant Controller as 🎮 BookingController::store()
-    participant Model as 🗃️ Booking::createBooking()
-    participant DB as 🔌 PDO Connection
-    participant SP as ⚡ SP_T01_DatVe (T-SQL)
-    participant LockMgr as 🔒 SQL Server Lock Manager
-    participant Triggers as 🎯 Database Triggers
+    actor User as Khách Hàng / POS
+    participant Controller as BookingController
+    participant Model as Booking Model
+    participant DB as PDO Connection
+    participant SP as SP_T01_DatVe
+    participant LockMgr as SQL Server Lock Manager
+    participant Triggers as Database Triggers
 
-    User->>Controller: Gửi yêu cầu đặt vé [SuatChieu, DanhSachGhe, LoaiVe, MaKhuyenMai]
-    Controller->>Controller: Xác thực dữ liệu đầu vào & Chuẩn hóa chuỗi mã ghế
-    Controller->>Model: createBooking($maDatVe, $maKH, $maSuat, $maLoaiVe, $maKM, $maNV, $seatIds)
-    Model->>DB: Chuẩn bị Prepared Statement: EXEC SP_T01_DatVe
-    DB->>SP: Thực thi thủ tục kèm tham số kiểu nghiêm ngặt
-    
+    User->>Controller: Gửi yêu cầu đặt vé (Suất chiếu, Ghế, Loại vé, Khuyến mãi)
+    Controller->>Controller: Xác thực dữ liệu và chuẩn hóa chuỗi mã ghế
+    Controller->>Model: createBooking(maDatVe, maKH, maSuat, maLoaiVe, maKM, maNV, seatIds)
+    Model->>DB: Prepared Statement EXEC SP_T01_DatVe
+    DB->>SP: Thực thi thủ tục kèm tham số định kiểu
+
     activate SP
     SP->>SP: BEGIN TRANSACTION
-    SP->>SP: 1. Kiểm tra tồn tại Khách hàng, Suất chiếu hoạt động, Loại vé, Hạn khuyến mãi
-    SP->>SP: 2. Tách chuỗi STRING_SPLIT(@DanhSachMaGhe, ',') vào bảng tạm @Ghe
-    SP->>SP: 3. Kiểm tra ghế thuộc phòng chiếu & đã sinh trong GHE_SUATCHIEU
+    SP->>SP: 1. Kiểm tra Khách hàng, Suất chiếu, Loại vé, Khuyến mãi
+    SP->>SP: 2. Tách chuỗi STRING_SPLIT nạp vào bảng tạm @Ghe
+    SP->>SP: 3. Kiểm tra ghế thuộc phòng chiếu và đã sinh trong GHE_SUATCHIEU
     
-    SP->>LockMgr: 4. Yêu cầu khóa: SELECT 1 FROM GHE_SUATCHIEU WITH (UPDLOCK, HOLDLOCK)
+    SP->>LockMgr: 4. Yêu cầu khóa UPDLOCK và HOLDLOCK trên GHE_SUATCHIEU
     activate LockMgr
-    alt Tồn tại ít nhất một ghế có TrangThaiDat <> N'Trống'
-        LockMgr-->>SP: Phát hiện tranh chấp! Ghế đã được đặt hoặc khóa bởi phiên khác
-        SP->>SP: ;THROW 50008, N'Có ghế đã được đặt. Vui lòng chọn ghế khác.', 1;
+    alt Ghế không còn ở trạng thái Trống
+        LockMgr-->>SP: Phát hiện ghế đã có người đặt hoặc đang bị khóa
+        SP->>SP: Ném lỗi THROW 50008 - Có ghế đã được đặt
         SP->>SP: ROLLBACK TRANSACTION
         deactivate LockMgr
         SP-->>DB: Báo lỗi ngoại lệ SQLSTATE 42000 (Msg 50008)
         DB-->>Model: Bắt ngoại lệ PDOException
         Model-->>Controller: Trả về thông báo lỗi
-        Controller-->>User: Hiển thị cảnh báo lỗi (HTTP 400): "Có ghế đã được đặt"
-    else Toàn bộ ghế đều ở trạng thái 'Trống'
-        LockMgr-->>SP: Cấp phát thành công khóa Update Lock (giữ đến hết transaction)
-        SP->>SP: 5. Lấy đơn giá vé cơ bản hiện hành từ bảng GIA_VE
-        SP->>SP: 6. INSERT vào bảng DAT_VE (TongTien = 0, TrangThai = N'Chờ thanh toán')
-        SP->>SP: 7. Lặp danh sách ghế: Tính cước = GiaVeCoBan + PhuThu; INSERT vào CHI_TIET_DAT_VE
+        Controller-->>User: Hiển thị cảnh báo lỗi (HTTP 400)
+    else Toàn bộ ghế đều ở trạng thái Trống
+        LockMgr-->>SP: Cấp phát thành công khóa Update Lock
+        SP->>SP: 5. Lấy đơn giá vé cơ bản hiện hành từ GIA_VE
+        SP->>SP: 6. INSERT vào DAT_VE (Trạng thái: Chờ thanh toán)
+        SP->>SP: 7. Lặp danh sách ghế và INSERT vào CHI_TIET_DAT_VE
         
         activate Triggers
         SP->>Triggers: Kích hoạt Trigger AFTER INSERT trên CHI_TIET_DAT_VE
-        Triggers->>SP: TRG_CapNhatTrangThaiGhe: Đổi TrangThaiDat = N'Ghế đã đặt'
-        Triggers->>SP: TRG_CapNhatTongTien: Tính tổng tiền qua FN_TinhTongTienDatVe & trừ % khuyến mãi
+        Triggers->>SP: TRG_CapNhatTrangThaiGhe đổi trạng thái sang Ghế đã đặt
+        Triggers->>SP: TRG_CapNhatTongTien tính lại tổng tiền đơn vé
         deactivate Triggers
         
         SP->>SP: 8. COMMIT TRANSACTION
         deactivate SP
-        SP-->>DB: Trả về kết quả thông tin đơn vé vừa lập
-        DB-->>Model: Trả về mảng dữ liệu $booking
+        SP-->>DB: Trả về kết quả thông tin đơn vé vừa tạo
+        DB-->>Model: Trả về mảng dữ liệu booking
         Model-->>Controller: Hoàn tất quá trình tạo đơn
-        Controller-->>User: Điều hướng tới trang thông báo thành công (booking-success)
+        Controller-->>User: Điều hướng tới trang booking-success
     end
 ```
 
