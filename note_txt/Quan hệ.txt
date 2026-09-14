@@ -1,0 +1,23 @@
+Quan hệ 
+| #  | Quan hệ                         | Cardinality   |
+| -- | ------------------------------- | ------------- | 
+| 1  | RAP → PHONG_CHIEU               | `0..N : 1`    | 
+| 2  | PHONG_CHIEU → GHE               | `0..N : 1`    | 
+| 3  | LOAI_GHE → GHE                  | `0..N : 1`    | 
+| 4  | SUAT_CHIEU → GHE_SUATCHIEU      | `0..N : 1`    | 
+| 5  | GHE → GHE_SUATCHIEU             | `0..N : 1`    | 
+| 6  | PHIM → SUAT_CHIEU               | `0..N : 1`    | 
+| 7  | PHONG_CHIEU → SUAT_CHIEU        | `0..N : 1`    | 
+| 8  | KHACH_HANG → DAT_VE             | `0..N : 1`    | 
+| 9  | NHAN_VIEN → DAT_VE              | `0..N : 0..1` | 
+| 10 | KHUYEN_MAI → DAT_VE             | `0..N : 0..1` | 
+| 11 | DAT_VE → CHI_TIET_DAT_VE        | `1..N : 1`    | 
+| 12 | GHE_SUATCHIEU → CHI_TIET_DAT_VE | `0..1 : 1`    | 
+| 13 | LOAI_VE → CHI_TIET_DAT_VE       | `0..N : 1`    |
+| 14 | LOAI_VE → GIA_VE                | `0..N : 1`    |
+| 15 | DAT_VE → THANH_TOAN             | `0..N : 1`    | 
+| 16 | RAP → NHAN_VIEN                 | `0..N : 1`    |
+| 17 | ROLE → TAI_KHOAN                | `1 : 0..N`    |
+| 18 | TAI_KHOAN → KHACH_HANG          | `1 : 0..1`    | 
+| 19 | TAI_KHOAN → NHAN_VIEN           | `1 : 0..1`    |
+

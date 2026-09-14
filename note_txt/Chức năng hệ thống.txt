@@ -1,0 +1,29 @@
+Chức năng hệ thống
+KHÁCH HÀNG
+├── Đăng ký
+├── Đăng nhập
+├── Xem phim
+├── Xem suất chiếu
+├── Xem ghế
+├── Đặt vé
+├── Thanh toán
+├── Hủy vé
+└── Xem lịch sử đặt vé
+
+NHÂN VIÊN
+├── Đăng nhập
+├── Đặt vé tại quầy
+├── Quản lý đặt vé
+└── Xử lý thanh toán
+
+ADMIN
+├── Quản lý rạp
+├── Quản lý phòng
+├── Quản lý ghế
+├── Quản lý phim
+├── Quản lý suất chiếu
+├── Quản lý loại vé
+├── Quản lý giá vé
+├── Quản lý khuyến mãi
+├── Quản lý nhân viên
+└── Quản lý tài khoản

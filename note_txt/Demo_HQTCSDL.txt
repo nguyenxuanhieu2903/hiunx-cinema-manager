@@ -1,0 +1,87 @@
+HQTCSDL
+/* Transaction: 
+1.Đặt vé xem phim, 
+2.Thanh toán vé, 
+3.Hủy vé,
+4.Tạo suất chiếu,
+5.Đăng ký khách hàng */
+
+/* OOP_CSDL
+VIEW
+├── VW_LichChieuPhim
+└── VW_ThongTinDatVe
+
+STORED PROCEDURE
+├── SP_DatVe
+└── SP_HuyVe
+
+FUNCTION
+├── FN_TinhTienVe
+└── FN_TinhTongTienDatVe
+
+TRIGGER
+├── TRG_CapNhatTrangThaiGhe
+└── TRG_CapNhatTongTien
+*/
+
+/* Tương tranh
+1. LOST UPDATE
+   → Đặt cùng một ghế
+   → GHE_SUAT_CHIEU
+
+2. DIRTY READ
+   → Thanh toán vé
+   → DAT_VE / THANH_TOAN
+
+3. NON-REPEATABLE READ
+   → Thay đổi giá vé
+   → GIA_VE
+
+4. PHANTOM READ
+   → Thêm suất chiếu
+   → SUAT_CHIEU
+*/
+
+/*Demo tình huống Deadlock
+- 2 nhân viên cùng xử lý đặt vé
+- Đặt vé ↔ Thanh toán
+- Hủy vé ↔ Đặt vé lại
+- Cập nhật suất chiếu ↔ Đặt vé
+- Cập nhật khách hàng ↔ Đặt vé
+*/
+
+BASELINE v0.2
+HQTCSDL
+│
+├── ① Thiết kế CSDL
+│   ├── 17 TABLES              ✅
+│   └── 19 RELATIONSHIPS       ✅
+│
+├── ② Database Objects
+│   ├── VIEW                   ✅
+│   ├── FUNCTION               ✅
+│   └── TRIGGER                ✅
+│
+├── ③ Transaction
+│   ├── T01 Đặt vé             ✅
+│   ├── T02 Thanh toán          ✅
+│   ├── T03 Hủy vé              ✅
+│   ├── T04 Tạo suất chiếu      ✅
+│   └── T05 Đăng ký KH          ✅
+│
+├── ④ Serializability
+│   ├── ⑤ Transaction/Schedule concept  ✅
+│   ├── ⑥ Xây Schedule                  ✅
+│   ├── ⑦ Conflict Serializability    	 ✅
+│   └── ⑧ View Serializability         ✅
+│
+├── ⑨ Concurrency Problems
+│   ├── Lost Update               🔜
+│   ├── Dirty Read                🔜
+│   ├── Non-repeatable Read       🔜
+│   └── Phantom Read              🔜
+│
+└── ⑩ Deadlock
+    ├── Tình huống                🔜
+    ├── Demo                      🔜
+    └── Hướng xử lý               🔜

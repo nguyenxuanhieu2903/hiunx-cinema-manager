@@ -1,0 +1,30 @@
+Mindmap_HQTCSDL
+BASELINE v0.2
+17 TABLE
+19 RELATIONSHIPS
+       ↓
+① CHỨC NĂNG HỆ THỐNG
+       ↓
+② GIAO TÁC
+       ↓
+③ IMPLEMENT TRANSACTION
+       ↓
+④ VIEW / PROCEDURE / FUNCTION / TRIGGER
+       ↓
+⑤ SCHEDULE
+       ↓
+⑥ CONFLICT SERIALIZABILITY
+       ↓
+⑦ VIEW SERIALIZABILITY
+       ↓
+⑧ CONCURRENCY
+   ├── Lost Update
+   ├── Dirty Read
+   ├── Non-repeatable Read
+   └── Phantom Read
+       ↓
+⑨ DEADLOCK
+       ↓
+⑩ LIVELOCK
+       ↓
+⑪ ĐƯA DEMO LÊN WEB

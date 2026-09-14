@@ -1,0 +1,123 @@
+hiunxstar-php/
+│
+├── database/                              ← 🗄️ TOÀN BỘ DATABASE SQL SERVER
+│
+├── config/                                ← ⚙️ CẤU HÌNH PHP
+│   ├── database.php                       ← Kết nối PHP → SQL Server
+│   └── config.php                         ← Cấu hình chung
+│
+├── core/                                  ← 🧠 CORE/MVC
+│   ├── Controller.php                     ← Controller cơ sở
+│   ├── Model.php                          ← Model cơ sở
+│   └── Database.php                       ← Database helper
+│
+├── controllers/                           ← 🎮 XỬ LÝ NGHIỆP VỤ
+│   ├── AuthController.php                 ← Login / Logout / Session
+│   ├── MovieController.php                ← Quản lý phim
+│   ├── CinemaController.php               ← Quản lý rạp
+│   ├── ShowtimeController.php             ← Quản lý suất chiếu
+│   ├── SeatController.php                 ← Ghế
+│   ├── BookingController.php              ← Đặt vé
+│   ├── PaymentController.php              ← Thanh toán
+│   ├── PromotionController.php            ← Khuyến mãi
+│   ├── CustomerController.php             ← Khách hàng
+│   └── EmployeeController.php             ← Nhân viên
+│
+├── models/                                ← 🗃️ TƯƠNG TÁC DATABASE
+│   ├── User.php                           ← Người dùng / tài khoản
+│   ├── Movie.php                          ← PHIM
+│   ├── Cinema.php                         ← RAP
+│   ├── Room.php                           ← PHONG_CHIEU
+│   ├── Seat.php                           ← GHE
+│   ├── Showtime.php                       ← SUAT_CHIEU
+│   ├── Booking.php                        ← DAT_VE
+│   ├── Payment.php                        ← THANH_TOAN
+│   ├── Promotion.php                      ← KHUYEN_MAI
+│   └── Customer.php                       ← KHACH_HANG
+│
+├── views/                                 ← 🖥️ GIAO DIỆN
+│   │
+│   ├── layouts/
+│   │   ├── header.php                     ← HTML Header / CSS
+│   │   ├── navbar.php                     ← Thanh điều hướng
+│   │   └── footer.php                     ← Footer / JS
+│   │
+│   ├── auth/
+│   │   └── login.php                      ← Trang đăng nhập
+│   │
+│   ├── customer/                          ← 👤 KHÁCH HÀNG
+│   │   ├── home.php
+│   │   ├── movies.php
+│   │   ├── movie-detail.php
+│   │   ├── showtimes.php
+│   │   ├── seats.php
+│   │   ├── booking.php
+│   │   └── history.php
+│   │
+│   ├── employee/                          ← 👨‍💼 NHÂN VIÊN
+│   │   ├── dashboard.php
+│   │   ├── bookings.php
+│   │   ├── payments.php
+│   │   └── customers.php
+│   │
+│   └── admin/                             ← 👑 ADMIN
+│       ├── dashboard.php
+│       ├── movies.php
+│       ├── cinemas.php
+│       ├── rooms.php
+│       ├── seats.php
+│       ├── showtimes.php
+│       ├── promotions.php
+│       └── employees.php
+│
+├── public/                                ← 🌐 ĐIỂM TRUY CẬP WEBSITE
+│   ├── index.php                          ← Entry point
+│   │
+│   ├── assets/
+│   │   ├── css/
+│   │   │   └── style.css
+│   │   ├── js/
+│   │   │   └── app.js
+│   │   └── images/
+│   │
+│   └── uploads/                           ← Ảnh upload
+│
+├── routes/
+│   └── web.php                            ← 🛣️ ROUTE WEBSITE
+│
+└── README.md                              ← 📖 Hướng dẫn cài đặt/chạy
+
+🎯 Vậy từ giờ baseline PHP
+
+                    CINÉSTAR PHP
+                      	  │
+        ┌─────────────┴─────────────┐
+        ↓                           ↓
+     PHP APP                    DATABASE
+        │                           │
+   MVC đơn giản                 SQL SERVER
+        │                           │
+        │                    17 TABLE / RELATION
+        │                           │
+        └──────────────→ Stored Procedures
+                                    │
+                             Transaction
+                                    │
+                         View / Function / Trigger
+                                    │
+                         Concurrency / Deadlock
+
+bộ khung MVC: 
+Request
+   ↓
+public/index.php
+   ↓
+routes/web.php
+   ↓
+Controller
+   ↓
+Model
+   ↓
+Database
+   ↓
+SQL Server

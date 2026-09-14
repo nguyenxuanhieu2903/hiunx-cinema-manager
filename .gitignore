@@ -1,0 +1,40 @@
+# ==========================================
+# GITIGNORE CHO DỰ ÁN PHP & SQL SERVER
+# ==========================================
+
+# IDE & Editor Cache (Visual Studio, VS Code, JetBrains)
+.vs/
+database/.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# OS & Cloud Sync Files (Windows, macOS, Google Drive)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# Dependency Directories (Phòng khi dùng Composer / NPM)
+vendor/
+node_modules/
+
+# Environment & Sensitive Config
+.env
+.env.local
+.env.backup
+
+# Log files & Temporary files
+*.log
+*.tmp
+*.temp
+error_log
+
+# User Uploaded Content (Bỏ qua ảnh người dùng tải lên, giữ thư mục bằng .gitkeep)
+public/uploads/*
+!public/uploads/.gitkeep

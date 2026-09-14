@@ -1,0 +1,5 @@
+2 nhân viên cùng xử lý đặt vé
+- Đặt vé ↔ Thanh toán
+- Hủy vé ↔ Đặt vé lại
+- Cập nhật suất chiếu ↔ Đặt vé
+- Cập nhật khách hàng ↔ Đặt vé

@@ -1,0 +1,43 @@
+Table_SQL
+
+CỤM A — QUẢN LÝ RẠP 
+1.RAP (MaRap_PK, TenRap, DiaChi, Hotline)  X
+
+2.PHONG_CHIEU (MaPhong_PK, MaRap_FK, TenPhong, TongSoGhe) X
+
+3.LOAI_GHE (MaLoaiGhe_PK, TenLoaiGhe, MoTaLoaiGhe , PhuThu) X
+
+4.GHE (MaGhe_PK, MaPhong_FK, MaLoaiGhe_FK, SoGhe, HangGhe, TrangThaiVatLy )X
+
+5. GHE_SUATCHIEU ((MaSuatChieu,MaGhe)_PK, TrangThaiDat,ThoiGianGiu ) X
+
+CỤM B — QUẢN LÝ PHIM 
+6.Phim (MaPhim_PK, TenPhim, TheLoai, ThoiLuong, TrangThaiPhim, NgayKhoiChieu, NgayKetThuc, MoTaPhim, DaoDien, DoTuoi) X
+
+7.SuatChieu (MaSuatChieu_PK, MaPhim_FK, MaPhong_FK, NgayChieu, GioBatDau, GioKetThuc, TrạngThaiSuatChieu) X
+
+CỤM C — KHÁCH HÀNG & ĐẶT VÉ 
+8.KhachHang (MaKhachHang_PK, HoTen, SoDienThoai, Email, DiemTichLuy) X
+
+9.DatVe (MaDatVe_PK, MaKhachHang_FK, MaKhuyenMai_FK, MaNhanVien_FK, ThoiGianDat, TongTien, TrangThai) X
+
+10.ChiTietDatVe (MaChiTiet_PK, MaDatVe_FK, (MaSuatChieu, MaGhe)_FK, MaLoaiVe_FK, GiaTaiThoiDiemDat) X
+
+CỤM D — LOẠI VÉ / GIÁ /  KHUYẾN MÃI / THANH TOÁN 
+11.LoaiVe (MaLoaiVe_PK,TenLoaiVe,MoTaLoaiVe) X
+
+12.Giave(MaGiaVe_PK, MaLoaiVe_FK,GiaVeCoBan,NgayApDung,NgayKetThuc) X
+
+13.KhuyenMai (MaKhuyenMai_PK, TenKhuyenMai, PhanTramGiam, NgayBatDau,NgayKetThuc,) X
+
+14.ThanhToan (MaThanhToan_PK, MaDatVe_FK, ThoiGianThanhToan, SoTien, PhuongThuc, TrangThaiThanhToan, MaGiaoDich ) X
+
+CỤM E — NHÂN VIÊN 
+15.NhanVien (MaNhanVien_Pk, MaRap_FK, HoTen, NgaySinh, GioiTinh, SoDienThoai, Email, ChucVu, NgayVaoLam, TrangThaiNhanVien) X
+
+Màu đỏ : Khóa chính kép
+Màu nâu đỏ : khóa ngoại kép 	sql injection
+Cụm G — Authentication 
+ROLE (MaRole_PK, TenRole, MoTaRole)
+
+TaiKhoan (MaTaiKhoan_PK, MaRole_FK, MaNhanVien_FK, MaKhachHang_FK, TenDangNhap, MatKhauHashl, TrangThaiTaiKhoan, NgayTao)
